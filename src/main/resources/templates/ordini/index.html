@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Storico Ordini</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="container my-4">
+      <h1 class="mb-4">
+        📦 Storico ordini di <span th:text="${username}"></span>
+      </h1>
+
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Data</th>
+            <th>Totale</th>
+            <th>Articoli</th>
+            <th>Dettaglio</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr th:each="ordine : ${ordini}">
+            <td th:text="${ordine.id}"></td>
+            <td
+              th:text="${#temporals.format(ordine.dataOrdine, 'yyyy-MM-dd HH:mm')}"
+            ></td>
+            <td th:text="${ordine.totale} + ' €'"></td>
+            <td th:text="${ordine.items.size()}"></td>
+            <td>
+              <a
+                class="btn btn-outline-primary btn-sm"
+                th:href="@{/ordini/{id}(id=${ordine.id})}"
+              >
+                Vedi
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <a class="btn btn-outline-secondary mt-3" href="/prodotti"
+        >← Torna al negozio</a
+      >
+    </div>
+  </body>
+</html>
